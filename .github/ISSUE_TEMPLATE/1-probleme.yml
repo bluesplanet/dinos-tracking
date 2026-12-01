@@ -1,0 +1,75 @@
+name: Signaler un problème
+description: Quelque chose ne marche pas sur le site ou l'API.
+title: "[Problème] "
+labels: ["problème"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Ne colle jamais de secret ici** : contenu d'un `.env`, clé de chiffrement, clé d'API (`it_live_...`),
+        adresse de webhook Discord, mot de passe ou code 2FA d'un relecteur, proxy. Remplace-les par `XXX`.
+        Une faille de sécurité ? Ne pas ouvrir de ticket : voir SECURITY.md.
+  - type: dropdown
+    id: ou
+    attributes:
+      label: Où ?
+      options:
+        - Comptes / fiche d'un compte
+        - Vue globale
+        - Moniteur
+        - Performances (Top, Analyse)
+        - Contrôle (planning, alertes)
+        - Administration (Intégrations, Discord, API, Comptes, Proxys, Logs)
+        - Corbeille
+        - Paramètres
+        - API REST Dinos Tracking V1
+        - Relevés Instagram (relecteurs)
+        - Autre
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Ton rôle sur le serveur
+      options:
+        - Développeur
+        - Admin
+        - TL
+        - VA / utilisateur
+    validations:
+      required: true
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Ce qui se passe
+      description: Ce que tu as fait, étape par étape, et ce que tu as vu.
+      placeholder: "1. J'ouvre ...\n2. Je clique sur ...\n3. Le message « ... » s'affiche"
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Ce qui devrait se passer
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Paramètres › À propos.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (facultatif)
+      description: Administration › Logs, ou `docker compose logs --tail 100 site`. Vérifie qu'il n'y a aucun secret.
+      render: text
+  - type: checkboxes
+    id: secrets
+    attributes:
+      label: Vérification
+      options:
+        - label: Ce ticket ne contient aucun secret (clé, mot de passe, webhook, .env).
+          required: true

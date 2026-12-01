@@ -1,0 +1,25 @@
+# Secrets : jamais dans git
+.env
+*.env
+!.env.example
+
+# Sessions Instagram des relecteurs : donnent accès aux comptes
+backend/App/Core/sessions/
+backend/App/Core/navigateur_profils/
+backend/App/Core/.env
+
+# Généré
+.venv*/
+__pycache__/
+*.pyc
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Listes de comptes de test (données locales)
+listes/
+
+# Sauvegardes de la base
+sauvegardes/
+*.sql
+*.dump

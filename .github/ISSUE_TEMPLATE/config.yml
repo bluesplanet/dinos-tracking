@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Faille de sécurité
+    url: https://github.com/bluesplanet/dinos-tracking/blob/main/SECURITY.md
+    about: Ne pas ouvrir de ticket public. Lire SECURITY.md.
+  - name: Guide de déploiement
+    url: https://github.com/bluesplanet/dinos-tracking/blob/main/DEPLOIEMENT-AGENT.md
+    about: Le déploiement sur VPS, étape par étape.

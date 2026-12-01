@@ -1,0 +1,45 @@
+name: Proposer une amélioration
+description: Une idée de nouveauté ou de changement.
+title: "[Idée] "
+labels: ["amélioration"]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Le besoin
+      description: Quel problème ça règle, pour qui (dev, admin, TL, VA) ?
+    validations:
+      required: true
+  - type: textarea
+    id: idee
+    attributes:
+      label: L'idée
+      description: Comment tu le verrais. Une capture ou un croquis aide beaucoup.
+    validations:
+      required: true
+  - type: dropdown
+    id: partie
+    attributes:
+      label: Partie du site
+      multiple: true
+      options:
+        - Comptes / fiche
+        - Vue globale
+        - Moniteur
+        - Performances
+        - Contrôle / alertes
+        - Intégrations (Discord, API)
+        - Corbeille
+        - Paramètres
+        - Déploiement
+        - Autre
+  - type: dropdown
+    id: urgence
+    attributes:
+      label: Importance
+      options:
+        - Gênant au quotidien
+        - Utile
+        - Un jour, si possible
+    validations:
+      required: true

@@ -1,0 +1,364 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* Clair, mais pas blanc : fond gris doux, cartes à peine plus claires (moins d'éblouissement) */
+    --background: oklch(0.945 0.003 286);
+    --foreground: oklch(0.2 0.006 286);
+    --card: oklch(0.972 0.002 286);
+    --card-foreground: oklch(0.2 0.006 286);
+    --popover: oklch(0.975 0.002 286);
+    --popover-foreground: oklch(0.2 0.006 286);
+    --primary: oklch(0.24 0.006 286);
+    --primary-foreground: oklch(0.975 0 0);
+    --secondary: oklch(0.915 0.004 286);
+    --secondary-foreground: oklch(0.24 0.006 286);
+    --muted: oklch(0.915 0.004 286);
+    --muted-foreground: oklch(0.5 0.01 286);
+    --accent: oklch(0.915 0.004 286);
+    --accent-foreground: oklch(0.24 0.006 286);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.87 0.005 286);
+    --input: oklch(0.87 0.005 286);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.94 0.003 286);
+    --sidebar-foreground: oklch(0.2 0.006 286);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* --- Style « Aurore » (Paramètres > Apparence > Style) : les mêmes pages, un habillage pro ---------------- */
+/* Sombre, plus « masculin » : graphite froid, surfaces d'autant plus claires qu'elles sont « hautes »,
+   accent bleu acier, coins plus nets */
+.dark.style-aurore {
+    --radius: 0.55rem;
+    --background: oklch(0.145 0.008 255);
+    --foreground: oklch(0.96 0.004 255);
+    --card: oklch(0.185 0.01 255);
+    --card-foreground: oklch(0.96 0.004 255);
+    --popover: oklch(0.205 0.012 255);
+    --popover-foreground: oklch(0.96 0.004 255);
+    --primary: oklch(0.64 0.13 250);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.25 0.014 255);
+    --secondary-foreground: oklch(0.96 0.004 255);
+    --muted: oklch(0.235 0.012 255);
+    --muted-foreground: oklch(0.7 0.015 255);
+    --accent: oklch(0.26 0.02 255);
+    --accent-foreground: oklch(0.97 0.004 255);
+    --border: oklch(0.92 0.02 255 / 9%);
+    --input: oklch(0.92 0.02 255 / 13%);
+    --ring: oklch(0.64 0.13 250);
+    --sidebar: oklch(0.16 0.009 255);
+    --sidebar-accent: oklch(0.24 0.016 255);
+    --sidebar-border: oklch(0.92 0.02 255 / 9%);
+    --sidebar-primary: oklch(0.64 0.13 250);
+    --panneau-tete: oklch(0.205 0.012 255);
+    --lueur: oklch(0.42 0.12 255 / 0.55);
+}
+/* Clair, plus « féminin » : ivoire rosé (pas de blanc vif), accent rose poudré, coins plus doux */
+.style-aurore:not(.dark) {
+    --radius: 0.8rem;
+    --background: oklch(0.915 0.016 15);
+    --foreground: oklch(0.27 0.03 350);
+    --card: oklch(0.948 0.012 15);
+    --card-foreground: oklch(0.27 0.03 350);
+    --popover: oklch(0.955 0.011 15);
+    --popover-foreground: oklch(0.27 0.03 350);
+    --primary: oklch(0.6 0.13 355);
+    --primary-foreground: oklch(0.99 0.005 15);
+    --secondary: oklch(0.89 0.024 10);
+    --secondary-foreground: oklch(0.32 0.04 350);
+    --muted: oklch(0.895 0.02 10);
+    --muted-foreground: oklch(0.52 0.03 350);
+    --accent: oklch(0.885 0.034 355);
+    --accent-foreground: oklch(0.3 0.04 350);
+    --border: oklch(0.845 0.026 10);
+    --input: oklch(0.835 0.028 10);
+    --ring: oklch(0.6 0.13 355);
+    --sidebar: oklch(0.91 0.018 15);
+    --sidebar-accent: oklch(0.885 0.034 355);
+    --sidebar-border: oklch(0.845 0.026 10);
+    --sidebar-primary: oklch(0.6 0.13 355);
+    --panneau-tete: oklch(0.928 0.016 12);
+    --lueur: oklch(0.78 0.08 355 / 0.5);
+}
+/* La lueur de l'aurore, en haut de chaque page (fixe, derrière tout, ne gêne pas les clics) */
+.style-aurore body {
+    background-image: radial-gradient(1300px 460px at 50% -220px, var(--lueur), transparent 72%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* --- Système commun : mêmes titres, sélecteurs, chiffres et marges sur toutes les pages ------------------ */
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.25rem 1rem;
+}
+@media (min-width: 768px) {
+    .page { padding: 1.5rem 2rem; }
+}
+.entete-page {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem 1rem;
+}
+.entete-page-actions {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+.titre-page {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.description-page {
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+.segment {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 2px;
+    border-radius: calc(var(--radius) * 1.1);
+    background: color-mix(in oklch, var(--muted) 70%, transparent);
+    border: 1px solid var(--border);
+}
+.segment-option {
+    padding: 0.25rem 0.7rem;
+    border-radius: calc(var(--radius) * 0.9);
+    font-size: 0.8rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+    transition: background-color 0.15s, color 0.15s;
+}
+.segment-option:hover { color: var(--foreground); }
+.segment-option[data-actif] {
+    background: var(--card);
+    color: var(--foreground);
+    font-weight: 500;
+    box-shadow: 0 1px 2px oklch(0 0 0 / 18%), 0 0 0 1px var(--border);
+}
+.case-chiffre {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.4);
+    background: var(--card);
+    padding: 0.8rem 1rem;
+}
+.style-aurore .case-chiffre { box-shadow: 0 1px 0 oklch(1 0 0 / 3%) inset, 0 1px 2px oklch(0 0 0 / 12%); }
+.case-chiffre-titre { font-size: 0.75rem; color: var(--muted-foreground); display: flex; align-items: center; gap: 0.375rem; }
+.case-chiffre-valeur { margin-top: 0.25rem; font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.case-chiffre-detail { font-size: 0.75rem; color: var(--muted-foreground); }
+/* Chiffres qui ne « dansent » pas en se mettant à jour */
+.tabular-nums, td, .case-chiffre-valeur { font-variant-numeric: tabular-nums; }
+
+/* --- Panneaux « pro » : tous les blocs du site ont la même construction ----------------------------------- */
+/* .panneau = la carte ; .panneau-tete = sa barre de titre ; .panneau-ligne = un réglage (texte à gauche, réglage à droite) */
+.panneau {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.4);
+    background: var(--card);
+}
+.style-aurore .panneau {
+    box-shadow: 0 1px 0 oklch(1 0 0 / 3%) inset, 0 1px 2px oklch(0 0 0 / 12%);
+}
+.panneau-tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--panneau-tete, transparent);
+    border-radius: calc(var(--radius) * 1.4 - 1px) calc(var(--radius) * 1.4 - 1px) 0 0;
+}
+.style-aurore [data-slot="card"] {
+    box-shadow: 0 1px 0 oklch(1 0 0 / 3%) inset, 0 1px 2px oklch(0 0 0 / 12%);
+}
+.panneau-tete h3 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+}
+.panneau-ligne {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding: 0.7rem 1rem;
+}
+.panneau-ligne + .panneau-ligne {
+    border-top: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+    .panneau-ligne { grid-template-columns: minmax(0, 1fr); }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+/* Barres de défilement aux couleurs du thème (fines, discrètes, plus claires au survol) */
+@layer base {
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklch, var(--muted-foreground) 22%, transparent) transparent;
+    }
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklch, var(--muted-foreground) 22%, transparent);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklch, var(--muted-foreground) 50%, transparent);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+/* Écrans de connexion : l'aurore bouge lentement (pas de mouvement si l'appareil le demande) */
+@keyframes aurore-flotte {
+  to {
+    transform: translateX(6%) scaleY(1.1);
+  }
+}
+.aurore {
+  animation: aurore-flotte 16s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurore {
+    animation: none;
+  }
+}

@@ -1,0 +1,43 @@
+name: Problème de déploiement
+description: L'installation ou la mise à jour sur le VPS bloque.
+title: "[Déploiement] "
+labels: ["déploiement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suivre d'abord DEPLOIEMENT-AGENT.md. **Ne colle jamais** le contenu de `backend/App/.env` ou du `.env` racine.
+  - type: input
+    id: etape
+    attributes:
+      label: Étape de DEPLOIEMENT-AGENT.md où ça bloque
+      placeholder: "7. Construire et lancer"
+    validations:
+      required: true
+  - type: input
+    id: systeme
+    attributes:
+      label: Système du VPS
+      placeholder: "Ubuntu 24.04, 2 vCPU, 4 Go"
+    validations:
+      required: true
+  - type: textarea
+    id: verifier
+    attributes:
+      label: Résultat de `bash scripts/vps/verifier.sh`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs utiles
+      description: "`docker compose ps` et `docker compose logs --tail 100 site` (ou `caddy`). Retire tout secret."
+      render: text
+  - type: checkboxes
+    id: secrets
+    attributes:
+      label: Vérification
+      options:
+        - label: Ce ticket ne contient aucun secret (clé, mot de passe, webhook, .env).
+          required: true

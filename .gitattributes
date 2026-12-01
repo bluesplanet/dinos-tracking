@@ -1,0 +1,9 @@
+# Fichiers lus sous Linux (VPS, Docker) : toujours des fins de ligne Unix, même depuis Windows
+*.sh              text eol=lf
+Dockerfile        text eol=lf
+Caddyfile         text eol=lf
+*.yml             text eol=lf
+.dockerignore     text eol=lf
+backend/requirements.txt text eol=lf
+# Scripts Windows
+*.ps1             text eol=crlf

@@ -1,0 +1,6 @@
+# HTTPS automatique (Let's Encrypt) pour l'adresse du site. DOMAINE vient du .env de Docker (ex. tracking.mon-domaine.fr).
+{$DOMAINE} {
+	encode gzip
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	reverse_proxy site:8020
+}

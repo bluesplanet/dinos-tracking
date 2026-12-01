@@ -1,0 +1,80 @@
+# Dinos Tracking avec Docker : PostgreSQL + le site + Caddy (HTTPS automatique sur l'adresse du site). Voir DEPLOIEMENT.md.
+# 1. Remplir backend/App/.env (depuis .env.example).
+# 2. Fichier .env à côté de ce docker-compose.yml : DOMAINE, POSTGRES_PASSWORD, VITE_DISCORD_CLIENT_ID.
+# 3. Le DNS de DOMAINE pointe vers ce serveur, ports 80 et 443 ouverts.
+# 4. docker compose up -d --build   ->   le site est sur https://DOMAINE
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tracking
+      POSTGRES_USER: tracking
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?mettre POSTGRES_PASSWORD dans un fichier .env à côté de ce docker-compose.yml}
+    volumes:
+      - base:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracking -d tracking"]
+      interval: 5s
+      retries: 20
+    networks:
+      - interne
+
+  site:
+    build:
+      context: .
+      args:
+        VITE_DISCORD_CLIENT_ID: ${VITE_DISCORD_CLIENT_ID:?mettre VITE_DISCORD_CLIENT_ID (Application ID Discord) dans .env à côté de ce fichier}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: backend/App/.env
+    environment:
+      # Remplace DATABASE_URL du .env : la base est le service « db »
+      DATABASE_URL: postgresql://tracking:${POSTGRES_PASSWORD}@db:5432/tracking
+      # L'adresse publique du site (doc et exemples de l'API REST)
+      TRACKING_URL_PUBLIQUE: https://${DOMAINE:?mettre DOMAINE (ex. tracking.mon-domaine.fr) dans .env à côté de ce fichier}
+    ports:
+      - "127.0.0.1:8020:8020"   # seulement sur le serveur (dépannage) : Internet passe par Caddy
+    volumes:
+      # La clé de chiffrement est écrite dans .env au 1er démarrage : le fichier doit rester sur le disque
+      - ./backend/App/.env:/app/backend/App/.env
+      - sessions:/app/backend/App/Core/sessions
+      - profils:/app/backend/App/Core/navigateur_profils
+    shm_size: "1gb"   # Chromium a besoin de mémoire partagée
+    networks:
+      interne:
+        ipv4_address: 172.29.0.20
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - site
+    environment:
+      DOMAINE: ${DOMAINE}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data       # certificats HTTPS
+      - caddy_config:/config
+    networks:
+      interne:
+        ipv4_address: 172.29.0.10   # le site ne croit l'adresse IP des visiteurs que venant de cette adresse
+
+networks:
+  interne:
+    ipam:
+      config:
+        - subnet: 172.29.0.0/24
+
+volumes:
+  base:
+  sessions:
+  profils:
+  caddy_data:
+  caddy_config:
